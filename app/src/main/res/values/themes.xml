@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VintageCafe" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/emerald_forest</item>
+        <item name="colorOnPrimary">@color/surface</item>
+        <item name="colorPrimaryContainer">@color/emerald_ice</item>
+        <item name="colorOnPrimaryContainer">@color/emerald_abyss</item>
+        <item name="colorSecondary">@color/emerald_jade</item>
+        <item name="android:windowBackground">@color/bg_page</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">true</item>
+    </style>
+</resources>

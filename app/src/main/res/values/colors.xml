@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="emerald_abyss">#071D16</color>
+    <color name="emerald_midnight">#0E3B2E</color>
+    <color name="emerald_forest">#174D38</color>
+    <color name="emerald_jade">#2E7D5B</color>
+    <color name="emerald_mint">#5EB397</color>
+    <color name="emerald_ice">#D6F7E8</color>
+    <color name="bg_page">#EEEEEE</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="line">#D4E6DD</color>
+    <color name="bad">#B84A39</color>
+    <color name="bad_soft">#FBECE9</color>
+</resources>
