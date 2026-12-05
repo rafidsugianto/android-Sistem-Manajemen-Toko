@@ -27,7 +27,9 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     val loginState: StateFlow<LoginState> = _loginState.asStateFlow()
 
     init {
-        checkSession()
+        // Hapus session lama agar user bisa test login dari awal
+        sessionManager.clear()
+        // checkSession()
     }
 
     private fun checkSession() {

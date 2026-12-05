@@ -43,7 +43,9 @@ fun MainScreen(
                     onClick = {
                         val route = if (role.equals("admin", ignoreCase = true)) Screen.DashboardAdmin.route else Screen.DashboardOwner.route
                         navController.navigate(route) {
-                            popUpTo(route) { inclusive = true }
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
                         }
                     }
                 )
@@ -52,7 +54,11 @@ fun MainScreen(
                     label = { Text("Barang") },
                     selected = currentRoute == Screen.Barang.route,
                     onClick = {
-                        navController.navigate(Screen.Barang.route)
+                        navController.navigate(Screen.Barang.route) {
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
                 NavigationBarItem(
@@ -60,7 +66,11 @@ fun MainScreen(
                     label = { Text("Lainnya") },
                     selected = currentRoute == "lainnya",
                     onClick = {
-                        navController.navigate("lainnya")
+                        navController.navigate("lainnya") {
+                            popUpTo(navController.graph.startDestinationId) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
                     }
                 )
             }

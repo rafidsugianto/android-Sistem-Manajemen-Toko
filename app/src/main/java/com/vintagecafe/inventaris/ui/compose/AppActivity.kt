@@ -11,7 +11,6 @@ import com.vintagecafe.inventaris.ui.theme.MidnightEmeraldTheme
 class AppActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent {
             MidnightEmeraldTheme {
                 val navController = rememberNavController()
