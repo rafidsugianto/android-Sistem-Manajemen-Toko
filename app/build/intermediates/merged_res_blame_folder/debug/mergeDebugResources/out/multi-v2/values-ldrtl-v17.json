@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.vintagecafe.inventaris.app-mergeDebugResources-33:/values-ldrtl-v17/values-ldrtl-v17.xml",
+            "outputFile": "com.vintagecafe.inventaris.app-mergeDebugResources-69:/values-ldrtl-v17/values-ldrtl-v17.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\71cd2808239bde278ecaa4add28b95d8\\transformed\\material-1.12.0\\res\\values-ldrtl-v17\\values-ldrtl-v17.xml",
+                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\de89ae1f8b8fec547ec21daa76101caf\\transformed\\material-1.12.0\\res\\values-ldrtl-v17\\values-ldrtl-v17.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",

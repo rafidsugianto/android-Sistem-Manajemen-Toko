@@ -16,7 +16,12 @@
 
         <activity
             android:name=".ui.LoginActivity"
-            android:exported="true">
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.compose.AppActivity"
+            android:exported="true"
+            android:theme="@style/Theme.VintageCafe">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

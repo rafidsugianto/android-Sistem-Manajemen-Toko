@@ -1,54 +1,54 @@
 [
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_login_bg.jpg.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/login_bg.jpg"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/layout_activity_main.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/layout/activity_main.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_bg_pill.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/bg_pill.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_login_bg.jpg.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/login_bg.jpg"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_bg_header_emerald.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/bg_header_emerald.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_bg_pill.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/bg_pill.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_bg_circle_art.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/bg_circle_art.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_btn_emerald_gradient.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/btn_emerald_gradient.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/menu_bottom_nav_menu.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/menu/bottom_nav_menu.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_bg_avatar.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/bg_avatar.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_bg_avatar.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/bg_avatar.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/layout_activity_login.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/layout/activity_login.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/layout_item_barang.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/layout/item_barang.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/menu_bottom_nav_menu.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/menu/bottom_nav_menu.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/layout_activity_login.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/layout/activity_login.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_bg_input_field.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/bg_input_field.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_bg_emerald_gradient.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/bg_emerald_gradient.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_logo_vintage_cafe.jpg.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/logo_vintage_cafe.jpg"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_logo_vintage_cafe.jpg.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/logo_vintage_cafe.jpg"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_bg_emerald_gradient.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/bg_emerald_gradient.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_btn_emerald_gradient.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/btn_emerald_gradient.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_bg_circle_art.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/bg_circle_art.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/drawable_bg_input_field.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/drawable/bg_input_field.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/layout_item_barang.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/layout/item_barang.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-debug-35:/layout_activity_main.xml.flat",
-        "source": "com.vintagecafe.inventaris.app-main-37:/layout/activity_main.xml"
+        "merged": "com.vintagecafe.inventaris.app-debug-71:/drawable_bg_header_emerald.xml.flat",
+        "source": "com.vintagecafe.inventaris.app-main-73:/drawable/bg_header_emerald.xml"
     }
 ]

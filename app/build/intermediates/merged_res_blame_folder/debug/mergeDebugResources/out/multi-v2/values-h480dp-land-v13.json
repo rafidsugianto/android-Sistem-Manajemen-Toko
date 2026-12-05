@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.vintagecafe.inventaris.app-mergeDebugResources-33:/values-h480dp-land-v13/values-h480dp-land-v13.xml",
+            "outputFile": "com.vintagecafe.inventaris.app-mergeDebugResources-69:/values-h480dp-land-v13/values-h480dp-land-v13.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\71cd2808239bde278ecaa4add28b95d8\\transformed\\material-1.12.0\\res\\values-h480dp-land-v13\\values-h480dp-land-v13.xml",
+                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\de89ae1f8b8fec547ec21daa76101caf\\transformed\\material-1.12.0\\res\\values-h480dp-land-v13\\values-h480dp-land-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10",
                         "startColumns": "4,4,4,4,4,4,4,4,4",

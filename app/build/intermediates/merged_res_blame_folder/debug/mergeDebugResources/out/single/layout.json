@@ -1,14 +1,14 @@
 [
     {
-        "merged": "com.vintagecafe.inventaris.app-mergeDebugResources-34:/layout/activity_login.xml",
-        "source": "com.vintagecafe.inventaris.app-main-37:/layout/activity_login.xml"
+        "merged": "com.vintagecafe.inventaris.app-mergeDebugResources-70:/layout/activity_main.xml",
+        "source": "com.vintagecafe.inventaris.app-main-73:/layout/activity_main.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-mergeDebugResources-34:/layout/activity_main.xml",
-        "source": "com.vintagecafe.inventaris.app-main-37:/layout/activity_main.xml"
+        "merged": "com.vintagecafe.inventaris.app-mergeDebugResources-70:/layout/item_barang.xml",
+        "source": "com.vintagecafe.inventaris.app-main-73:/layout/item_barang.xml"
     },
     {
-        "merged": "com.vintagecafe.inventaris.app-mergeDebugResources-34:/layout/item_barang.xml",
-        "source": "com.vintagecafe.inventaris.app-main-37:/layout/item_barang.xml"
+        "merged": "com.vintagecafe.inventaris.app-mergeDebugResources-70:/layout/activity_login.xml",
+        "source": "com.vintagecafe.inventaris.app-main-73:/layout/activity_login.xml"
     }
 ]

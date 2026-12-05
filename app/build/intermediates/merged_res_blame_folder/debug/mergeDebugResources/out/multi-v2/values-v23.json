@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.vintagecafe.inventaris.app-mergeDebugResources-33:/values-v23/values-v23.xml",
+            "outputFile": "com.vintagecafe.inventaris.app-mergeDebugResources-69:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\a92079a35573fb6362848d88369ef5c8\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\4350781f7322ba2d2d55364a1b16b2e4\\transformed\\cardview-1.0.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\71cd2808239bde278ecaa4add28b95d8\\transformed\\material-1.12.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\de89ae1f8b8fec547ec21daa76101caf\\transformed\\material-1.12.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,5,9,13,16,19,22,25,28,32",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4",
@@ -42,7 +42,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\b6c5e032a003934e4adfaba9fa53f2ca\\transformed\\appcompat-1.7.0\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\angelino vianney\\.gradle\\caches\\8.9\\transforms\\bb3396f347add2160f41faf9056459aa\\transformed\\appcompat-1.7.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,20,34,35,36,39,43,44,45,46",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4",
