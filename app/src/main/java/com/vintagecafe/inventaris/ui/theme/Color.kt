@@ -1,28 +1,39 @@
 package com.vintagecafe.inventaris.ui.theme
 
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
-val MidnightForest = Color(0xFF071D16)
-val DeepEmerald = Color(0xFF0E3B2E)
-val ForestGreen = Color(0xFF174D38)
-val Emerald = Color(0xFF2E7D5B)
-val SoftMint = Color(0xFF5EBE97)
-val PaleMint = Color(0xFFD6F7E8)
+// Primary Colors & Gradient Steps
+val EmeraldPrimary = Color(0xFF10B981)
+val TealMedium = Color(0xFF0D9488)
+val TealDeep = Color(0xFF0F766E)
 
-val BackgroundLight = Color(0xFFF5F8F6)
+val SoftMint = Color(0xFFD1FAE5)
+val SoftMintLight = Color(0xFFE6F4F1)
+
+// Semantic Colors
+val SemanticSuccessText = Color(0xFF10B981)
+val SemanticSuccessBg = Color(0xFFECFDF5)
+
+val SemanticWarningText = Color(0xFFF59E0B)
+val SemanticWarningBg = Color(0xFFFFFBEB)
+
+val SemanticErrorText = Color(0xFFEF4444)
+val SemanticErrorBg = Color(0xFFFEF2F2)
+
+// Neutral Surfaces & Text
+val ScreenBackground = Color(0xFFF8FAFC)
 val SurfaceWhite = Color(0xFFFFFFFF)
-val PrimaryTextLight = Color(0xFF172B24)
-val SecondaryTextLight = Color(0xFF73847B)
-val DividerLight = Color(0xFFE7EEE9)
+val BorderLight = Color(0xFFE2E8F0)
 
-val BackgroundDark = Color(0xFF071D16)
-val SurfaceDark = Color(0xFF0E2A20)
-val ElevatedSurfaceDark = Color(0xFF12392B)
-val PrimaryTextDark = Color(0xFFF0FAF4)
-val SecondaryTextDark = Color(0xFFA5B9AD)
-val DividerDark = Color(0xFF254638)
+val TextPrimary = Color(0xFF0F172A)
+val TextSecondary = Color(0xFF64748B)
 
-val SemanticSuccess = Color(0xFF2E9D69)
-val SemanticWarning = Color(0xFFE6A23C)
-val SemanticCritical = Color(0xFFE05252)
-val SemanticInfo = Color(0xFF4B91D1)
+// Primary Gradient Brush
+val PrimaryGradient = Brush.linearGradient(
+    colors = listOf(
+        EmeraldPrimary,
+        TealMedium,
+        TealDeep
+    )
+)

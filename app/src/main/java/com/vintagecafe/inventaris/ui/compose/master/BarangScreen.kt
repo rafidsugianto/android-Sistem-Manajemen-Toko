@@ -1,36 +1,41 @@
 package com.vintagecafe.inventaris.ui.compose.master
 
+import android.app.Application
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.vintagecafe.inventaris.data.GraphqlClient
+import com.vintagecafe.inventaris.data.SessionManager
 import com.vintagecafe.inventaris.ui.BarangItem
+import com.vintagecafe.inventaris.ui.theme.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
-import com.vintagecafe.inventaris.data.GraphqlClient
-import com.vintagecafe.inventaris.data.SessionManager
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
-
-// --- ViewModel ---
 
 data class BarangState(
     val isLoading: Boolean = true,
@@ -116,9 +121,6 @@ class BarangViewModel(application: Application) : AndroidViewModel(application) 
     }
 }
 
-
-// --- UI Screen ---
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BarangScreen(
@@ -126,81 +128,144 @@ fun BarangScreen(
     onAddClick: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsState()
+    var selectedCategory by remember { mutableStateOf("Semua") }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Master Barang", fontWeight = FontWeight.Bold) },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
-            )
-        },
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = onAddClick,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            ) {
-                Icon(Icons.Filled.Add, "Tambah Barang")
-            }
+    val categories = remember(state.items) {
+        listOf("Semua") + state.items.map { it.kategori }.distinct().filter { it.isNotBlank() }
+    }
+
+    val filteredItems = remember(state.items, selectedCategory, state.searchQuery) {
+        if (selectedCategory == "Semua") {
+            state.items
+        } else {
+            state.items.filter { it.kategori.equals(selectedCategory, ignoreCase = true) }
         }
-    ) { paddingValues ->
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ScreenBackground)
+            .statusBarsPadding()
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
-                .padding(horizontal = 20.dp)
+                .padding(horizontal = 16.dp)
         ) {
+            // Header Top Bar
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Text(
+                    text = "Daftar Barang",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+                Text(
+                    text = "${filteredItems.size} Item",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = TextSecondary
+                )
+            }
+
+            // Search Bar
             OutlinedTextField(
                 value = state.searchQuery,
                 onValueChange = { viewModel.search(it) },
-                placeholder = { Text("Cari nama, kode, kategori...") },
-                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = "Search") },
+                placeholder = { Text("Cari nama, SKU, atau kategori...", color = TextSecondary) },
+                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = "Search", tint = EmeraldPrimary) },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp),
                 singleLine = true,
                 colors = OutlinedTextFieldDefaults.colors(
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surface,
-                    focusedContainerColor = MaterialTheme.colorScheme.surface
+                    focusedBorderColor = EmeraldPrimary,
+                    unfocusedBorderColor = BorderLight,
+                    focusedContainerColor = SurfaceWhite,
+                    unfocusedContainerColor = SurfaceWhite,
+                    focusedTextColor = TextPrimary,
+                    unfocusedTextColor = TextPrimary
                 )
             )
-            
-            Spacer(modifier = Modifier.height(16.dp))
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // Category Filter Chips
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                items(categories) { category ->
+                    val isSelected = category == selectedCategory
+                    Surface(
+                        modifier = Modifier.clickable { selectedCategory = category },
+                        shape = RoundedCornerShape(20.dp),
+                        color = if (isSelected) EmeraldPrimary else SurfaceWhite,
+                        border = if (isSelected) null else BorderStroke(1.dp, BorderLight)
+                    ) {
+                        Text(
+                            text = category,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            color = if (isSelected) SurfaceWhite else TextSecondary,
+                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
 
             if (state.isLoading) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
+                    CircularProgressIndicator(color = EmeraldPrimary)
                 }
             } else if (state.error != null) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(state.error!!, color = MaterialTheme.colorScheme.error)
-                        Button(onClick = { viewModel.loadData() }, modifier = Modifier.padding(top = 8.dp)) {
+                        Text(state.error!!, color = SemanticErrorText, style = MaterialTheme.typography.bodyLarge)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Button(
+                            onClick = { viewModel.loadData() },
+                            colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary)
+                        ) {
                             Text("Coba Lagi")
                         }
                     }
                 }
-            } else if (state.items.isEmpty()) {
+            } else if (filteredItems.isEmpty()) {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Tidak ada barang ditemukan.", color = MaterialTheme.colorScheme.secondary)
+                    Text("Tidak ada barang ditemukan.", style = MaterialTheme.typography.bodyLarge, color = TextSecondary)
                 }
             } else {
-                Text(
-                    text = "${state.items.size} barang ditemukan",
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                
                 LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    items(state.items) { item ->
+                    items(filteredItems) { item ->
                         BarangItemCard(item)
                     }
-                    item { Spacer(modifier = Modifier.height(80.dp)) } // padding for FAB
+                    item { Spacer(modifier = Modifier.height(80.dp)) }
                 }
             }
+        }
+
+        // FAB with Emerald Gradient
+        FloatingActionButton(
+            onClick = onAddClick,
+            containerColor = Color.Transparent,
+            elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 4.dp),
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(20.dp)
+                .background(PrimaryGradient, shape = RoundedCornerShape(16.dp))
+        ) {
+            Icon(Icons.Filled.Add, contentDescription = "Tambah Barang", tint = SurfaceWhite)
         }
     }
 }
@@ -208,38 +273,74 @@ fun BarangScreen(
 @Composable
 fun BarangItemCard(item: BarangItem) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, BorderLight, RoundedCornerShape(16.dp)),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(14.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(text = item.nama, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
-                Spacer(modifier = Modifier.height(2.dp))
-                Text(text = "${item.kode} • ${item.kategori}", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.secondary)
-            }
-            
-            val isLow = item.stok <= 5
-            val bgColor = if (isLow) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.primaryContainer
-            val txColor = if (isLow) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-            
+            // Category Thumbnail Icon with Soft Mint background
             Box(
                 modifier = Modifier
-                    .background(color = bgColor, shape = RoundedCornerShape(8.dp))
-                    .padding(horizontal = 12.dp, vertical = 6.dp)
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(SoftMint),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Category,
+                    contentDescription = null,
+                    tint = TealDeep,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = item.nama,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = "${item.kode} • ${item.kategori}",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = TextSecondary
+                )
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
+            val isLow = item.stok <= 5
+            val isOut = item.stok <= 0
+            
+            val (badgeBg, badgeText) = when {
+                isOut -> SemanticErrorBg to SemanticErrorText
+                isLow -> SemanticWarningBg to SemanticWarningText
+                else -> SemanticSuccessBg to SemanticSuccessText
+            }
+
+            Box(
+                modifier = Modifier
+                    .background(color = badgeBg, shape = RoundedCornerShape(8.dp))
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
             ) {
                 Text(
                     text = "${item.stok} ${item.satuan}",
-                    style = MaterialTheme.typography.labelLarge,
+                    style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = txColor
+                    color = badgeText
                 )
             }
         }

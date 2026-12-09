@@ -1,5 +1,7 @@
 package com.vintagecafe.inventaris.ui.compose
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dashboard
@@ -9,7 +11,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.navigation.NavHostController
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -20,6 +22,7 @@ import com.vintagecafe.inventaris.ui.compose.master.BarangScreen
 import com.vintagecafe.inventaris.ui.compose.transaction.BarangKeluarScreen
 import com.vintagecafe.inventaris.ui.compose.transaction.BarangMasukScreen
 import com.vintagecafe.inventaris.ui.navigation.Screen
+import com.vintagecafe.inventaris.ui.theme.*
 
 @Composable
 fun MainScreen(
@@ -32,47 +35,72 @@ fun MainScreen(
 
     Scaffold(
         bottomBar = {
-            NavigationBar(
-                containerColor = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.onSurface
-            ) {
-                NavigationBarItem(
-                    icon = { Icon(Icons.Filled.Dashboard, contentDescription = "Dashboard") },
-                    label = { Text("Dashboard") },
-                    selected = currentRoute == Screen.DashboardAdmin.route || currentRoute == Screen.DashboardOwner.route,
-                    onClick = {
-                        val route = if (role.equals("admin", ignoreCase = true)) Screen.DashboardAdmin.route else Screen.DashboardOwner.route
-                        navController.navigate(route) {
-                            popUpTo(navController.graph.startDestinationId) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
-                )
-                NavigationBarItem(
-                    icon = { Icon(Icons.Filled.Inventory, contentDescription = "Barang") },
-                    label = { Text("Barang") },
-                    selected = currentRoute == Screen.Barang.route,
-                    onClick = {
-                        navController.navigate(Screen.Barang.route) {
-                            popUpTo(navController.graph.startDestinationId) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
-                )
-                NavigationBarItem(
-                    icon = { Icon(Icons.Filled.Menu, contentDescription = "Lainnya") },
-                    label = { Text("Lainnya") },
-                    selected = currentRoute == "lainnya",
-                    onClick = {
-                        navController.navigate("lainnya") {
-                            popUpTo(navController.graph.startDestinationId) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
-                )
+            Column {
+                HorizontalDivider(color = BorderLight, thickness = 1.dp)
+                NavigationBar(
+                    containerColor = SurfaceWhite,
+                    contentColor = TextPrimary,
+                    tonalElevation = 0.dp
+                ) {
+                    NavigationBarItem(
+                        icon = { Icon(Icons.Filled.Dashboard, contentDescription = "Dashboard") },
+                        label = { Text("Dashboard") },
+                        selected = currentRoute == Screen.DashboardAdmin.route || currentRoute == Screen.DashboardOwner.route,
+                        onClick = {
+                            val route = if (role.equals("admin", ignoreCase = true)) Screen.DashboardAdmin.route else Screen.DashboardOwner.route
+                            navController.navigate(route) {
+                                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = TealDeep,
+                            selectedTextColor = TealDeep,
+                            indicatorColor = SoftMintLight,
+                            unselectedIconColor = TextSecondary,
+                            unselectedTextColor = TextSecondary
+                        )
+                    )
+                    NavigationBarItem(
+                        icon = { Icon(Icons.Filled.Inventory, contentDescription = "Barang") },
+                        label = { Text("Barang") },
+                        selected = currentRoute == Screen.Barang.route,
+                        onClick = {
+                            navController.navigate(Screen.Barang.route) {
+                                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = TealDeep,
+                            selectedTextColor = TealDeep,
+                            indicatorColor = SoftMintLight,
+                            unselectedIconColor = TextSecondary,
+                            unselectedTextColor = TextSecondary
+                        )
+                    )
+                    NavigationBarItem(
+                        icon = { Icon(Icons.Filled.Menu, contentDescription = "Lainnya") },
+                        label = { Text("Lainnya") },
+                        selected = currentRoute == "lainnya",
+                        onClick = {
+                            navController.navigate("lainnya") {
+                                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = TealDeep,
+                            selectedTextColor = TealDeep,
+                            indicatorColor = SoftMintLight,
+                            unselectedIconColor = TextSecondary,
+                            unselectedTextColor = TextSecondary
+                        )
+                    )
+                }
             }
         }
     ) { innerPadding ->

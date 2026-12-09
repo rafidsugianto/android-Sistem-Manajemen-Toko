@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.dp
 
 val Shapes = Shapes(
     small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(14.dp), // Inputs, Buttons
-    large = RoundedCornerShape(20.dp) // Cards
+    medium = RoundedCornerShape(12.dp),  // Input fields, buttons
+    large = RoundedCornerShape(16.dp),   // Cards
+    extraLarge = RoundedCornerShape(20.dp) // Hero Card
 )
