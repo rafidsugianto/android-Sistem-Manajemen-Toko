@@ -128,6 +128,10 @@ class DashboardViewModel(application: Application) : AndroidViewModel(applicatio
                     lowStockItems = lowStockList
                 )
             } catch (e: Exception) {
+                val msg = e.message ?: ""
+                if (msg.contains("Token", ignoreCase = true) || msg.contains("login", ignoreCase = true)) {
+                    sessionManager.clear()
+                }
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     error = "Gagal memuat: ${e.message}"

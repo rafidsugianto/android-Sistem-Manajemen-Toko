@@ -16,7 +16,10 @@ class SessionManager(context: Context) {
     fun token(): String? = prefs.getString("token", null)
     fun username(): String = prefs.getString("username", "") ?: ""
     fun role(): String = prefs.getString("role", "") ?: ""
-    fun isLoggedIn(): Boolean = !token().isNullOrBlank()
+    fun isLoggedIn(): Boolean {
+        val t = token()
+        return !t.isNullOrBlank() && !t.startsWith("dummy-token")
+    }
 
     fun clear() {
         prefs.edit().clear().apply()

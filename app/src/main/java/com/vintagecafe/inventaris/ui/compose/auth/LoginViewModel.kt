@@ -46,17 +46,6 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
         _loginState.value = LoginState.Loading
 
-        // Bypass login
-        if (username == "admin" && password == "admin12345") {
-            sessionManager.save("dummy-token-admin", "admin", "admin")
-            _loginState.value = LoginState.Success("admin")
-            return
-        } else if (username == "owner" && password == "owner12345") {
-            sessionManager.save("dummy-token-owner", "owner", "owner")
-            _loginState.value = LoginState.Success("owner")
-            return
-        }
-
         val mutation = """
             mutation Login(${'$'}username: String!, ${'$'}password: String!) {
                 login(username: ${'$'}username, password: ${'$'}password) {
