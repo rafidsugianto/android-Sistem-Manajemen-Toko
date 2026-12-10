@@ -1,5 +1,6 @@
 package com.vintagecafe.inventaris.ui.theme
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
@@ -29,11 +30,23 @@ val BorderLight = Color(0xFFE2E8F0)
 val TextPrimary = Color(0xFF0F172A)
 val TextSecondary = Color(0xFF64748B)
 
-// Primary Gradient Brush
+// Primary Gradient Brush (135-degree diagonal)
 val PrimaryGradient = Brush.linearGradient(
     colors = listOf(
         EmeraldPrimary,
         TealMedium,
         TealDeep
-    )
+    ),
+    start = Offset.Zero,
+    end = Offset.Infinite
+)
+
+val PrimaryGradientSoft = Brush.linearGradient(
+    colors = listOf(
+        EmeraldPrimary.copy(alpha = 0.16f),
+        TealMedium.copy(alpha = 0.10f),
+        TealDeep.copy(alpha = 0.05f)
+    ),
+    start = Offset.Zero,
+    end = Offset.Infinite
 )

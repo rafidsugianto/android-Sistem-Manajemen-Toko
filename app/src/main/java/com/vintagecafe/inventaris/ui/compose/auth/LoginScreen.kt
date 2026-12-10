@@ -51,18 +51,18 @@ fun LoginScreen(
             .fillMaxSize()
             .background(ScreenBackground)
     ) {
-        // Decorative Arc Header at Top
+        // Decorative Arc Header at Top with Rich Primary Gradient matching the button
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(220.dp)
+                .height(240.dp)
                 .background(
                     brush = PrimaryGradient,
-                    shape = RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp)
+                    shape = RoundedCornerShape(bottomStart = 36.dp, bottomEnd = 36.dp)
                 )
         )
 
-        // Login Content
+        // Login Content Card
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -74,7 +74,7 @@ fun LoginScreen(
             Card(
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
                 modifier = Modifier
                     .fillMaxWidth()
                     .border(1.dp, BorderLight, RoundedCornerShape(20.dp))
@@ -85,7 +85,7 @@ fun LoginScreen(
                         .padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Logo Container with Gradient
+                    // Logo Container with Gradient Border
                     Box(
                         modifier = Modifier
                             .size(72.dp)
@@ -135,7 +135,7 @@ fun LoginScreen(
                             username = it
                             viewModel.resetState()
                         },
-                        label = { Text("Username", color = TextSecondary) },
+                        label = { Text("Email / Username", color = TextSecondary) },
                         leadingIcon = {
                             Icon(
                                 imageVector = Icons.Filled.Person,

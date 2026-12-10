@@ -1,6 +1,7 @@
 package com.vintagecafe.inventaris.ui.compose.master
 
 import android.app.Application
+import androidx.compose.animation.*
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -129,6 +130,7 @@ fun BarangScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
     var selectedCategory by remember { mutableStateOf("Semua") }
+    var showAddSheet by remember { mutableStateOf(false) }
 
     val categories = remember(state.items) {
         listOf("Semua") + state.items.map { it.kategori }.distinct().filter { it.isNotBlank() }
@@ -142,15 +144,26 @@ fun BarangScreen(
         }
     }
 
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(ScreenBackground)
-            .statusBarsPadding()
-    ) {
+    Scaffold(
+        containerColor = ScreenBackground,
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+        floatingActionButton = {
+            FloatingActionButton(
+                onClick = { showAddSheet = true },
+                containerColor = Color.Transparent,
+                elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 4.dp),
+                modifier = Modifier
+                    .padding(end = 4.dp, bottom = 4.dp)
+                    .background(PrimaryGradient, shape = RoundedCornerShape(16.dp))
+            ) {
+                Icon(Icons.Filled.Add, contentDescription = "Tambah Barang", tint = SurfaceWhite)
+            }
+        }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(innerPadding)
                 .padding(horizontal = 16.dp)
         ) {
             // Header Top Bar
@@ -254,18 +267,112 @@ fun BarangScreen(
                 }
             }
         }
+    }
 
-        // FAB with Emerald Gradient
-        FloatingActionButton(
-            onClick = onAddClick,
-            containerColor = Color.Transparent,
-            elevation = FloatingActionButtonDefaults.elevation(defaultElevation = 4.dp),
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(20.dp)
-                .background(PrimaryGradient, shape = RoundedCornerShape(16.dp))
+    // Add Item Bottom Sheet Form
+    if (showAddSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showAddSheet = false },
+            containerColor = SurfaceWhite,
+            shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)
         ) {
-            Icon(Icons.Filled.Add, contentDescription = "Tambah Barang", tint = SurfaceWhite)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(24.dp)
+            ) {
+                Text(
+                    text = "Tambah Barang Baru",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = TextPrimary
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+
+                var kode by remember { mutableStateOf("") }
+                var nama by remember { mutableStateOf("") }
+                var kategori by remember { mutableStateOf("") }
+                var satuan by remember { mutableStateOf("unit") }
+                var stokAwal by remember { mutableStateOf("0") }
+
+                val inputColors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = EmeraldPrimary,
+                    unfocusedBorderColor = BorderLight,
+                    focusedContainerColor = SurfaceWhite,
+                    unfocusedContainerColor = SurfaceWhite,
+                    focusedTextColor = TextPrimary,
+                    unfocusedTextColor = TextPrimary
+                )
+
+                OutlinedTextField(
+                    value = kode,
+                    onValueChange = { kode = it },
+                    label = { Text("Kode Barang / SKU", color = TextSecondary) },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    singleLine = true,
+                    colors = inputColors
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+
+                OutlinedTextField(
+                    value = nama,
+                    onValueChange = { nama = it },
+                    label = { Text("Nama Barang", color = TextSecondary) },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    singleLine = true,
+                    colors = inputColors
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+
+                OutlinedTextField(
+                    value = kategori,
+                    onValueChange = { kategori = it },
+                    label = { Text("Kategori", color = TextSecondary) },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    singleLine = true,
+                    colors = inputColors
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    OutlinedTextField(
+                        value = satuan,
+                        onValueChange = { satuan = it },
+                        label = { Text("Satuan", color = TextSecondary) },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                        singleLine = true,
+                        colors = inputColors
+                    )
+                    OutlinedTextField(
+                        value = stokAwal,
+                        onValueChange = { stokAwal = it },
+                        label = { Text("Stok Awal", color = TextSecondary) },
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(12.dp),
+                        singleLine = true,
+                        colors = inputColors
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                Button(
+                    onClick = { showAddSheet = false },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .background(PrimaryGradient, shape = RoundedCornerShape(14.dp)),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent),
+                    contentPadding = PaddingValues()
+                ) {
+                    Text("Simpan Barang Baru", fontWeight = FontWeight.Bold, color = SurfaceWhite)
+                }
+            }
         }
     }
 }
@@ -283,11 +390,10 @@ fun BarangItemCard(item: BarangItem) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(14.dp),
+                .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Category Thumbnail Icon with Soft Mint background
             Box(
                 modifier = Modifier
                     .size(44.dp)

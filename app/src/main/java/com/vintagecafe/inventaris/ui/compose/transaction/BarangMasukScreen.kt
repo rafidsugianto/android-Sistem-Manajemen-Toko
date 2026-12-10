@@ -31,7 +31,6 @@ fun BarangMasukScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(ScreenBackground)
-            .statusBarsPadding()
     ) {
         // Tight Header Bar
         Row(

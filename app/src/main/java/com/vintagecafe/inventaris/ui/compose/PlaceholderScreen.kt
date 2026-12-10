@@ -25,7 +25,6 @@ fun PlaceholderScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(ScreenBackground)
-            .statusBarsPadding()
     ) {
         // Tight Header Bar
         Row(

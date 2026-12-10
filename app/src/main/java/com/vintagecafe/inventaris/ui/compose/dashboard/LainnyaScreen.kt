@@ -37,7 +37,6 @@ fun LainnyaScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(ScreenBackground)
-            .statusBarsPadding()
             .padding(horizontal = 16.dp)
     ) {
         // Tight Top Header
