@@ -19,6 +19,8 @@ import androidx.navigation.compose.rememberNavController
 import com.vintagecafe.inventaris.ui.compose.dashboard.DashboardScreen
 import com.vintagecafe.inventaris.ui.compose.dashboard.LainnyaScreen
 import com.vintagecafe.inventaris.ui.compose.master.BarangScreen
+import com.vintagecafe.inventaris.ui.compose.master.BusinessPartnerScreen
+import com.vintagecafe.inventaris.ui.compose.master.UsersScreen
 import com.vintagecafe.inventaris.ui.compose.transaction.BarangKeluarScreen
 import com.vintagecafe.inventaris.ui.compose.transaction.BarangMasukScreen
 import com.vintagecafe.inventaris.ui.navigation.Screen
@@ -128,8 +130,6 @@ fun MainScreen(
             
             // Other modules
             val placeholderRoutes = listOf(
-                Screen.Users.route to "Users",
-                Screen.BusinessPartner.route to "Business Partner",
                 Screen.ResepPemecahan.route to "Resep Pemecahan",
                 Screen.PemecahanManual.route to "Pemecahan Manual",
                 Screen.Laporan.route to "Laporan",
@@ -138,6 +138,18 @@ fun MainScreen(
                 Screen.Settings.route to "Pengaturan"
             )
             
+            composable(Screen.Users.route) {
+                UsersScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable(Screen.BusinessPartner.route) {
+                BusinessPartnerScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
             composable(Screen.BarangMasuk.route) {
                 BarangMasukScreen(
                     onBack = { navController.popBackStack() }
